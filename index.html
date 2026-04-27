@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pdf2docx in the Browser</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Client-side PDF to DOCX</p>
+        <h1>Convert PDFs into editable Word documents right in the browser.</h1>
+        <p class="lede">
+          The PDF never leaves your machine. This app streams the uploaded file
+          into a WebAssembly-backed virtual filesystem, runs the conversion
+          engine in-browser, and downloads the generated DOCX locally.
+        </p>
+      </section>
+
+      <section class="panel">
+        <label class="dropzone" for="pdf-upload" id="dropzone">
+          <input
+            id="pdf-upload"
+            type="file"
+            accept="application/pdf,.pdf"
+            multiple
+          />
+          <span class="dropzone-copy">
+            <strong>Choose one or more PDFs</strong>
+            <span>or drag and drop a batch here</span>
+          </span>
+          <span class="file-meta" id="file-meta">No files selected</span>
+        </label>
+
+        <div class="actions">
+          <button id="convert-button" type="button" disabled>Convert All to DOCX</button>
+        </div>
+
+        <div class="status-card">
+          <p class="status-label">Status</p>
+          <p id="status-message">Waiting for a PDF file.</p>
+        </div>
+
+        <div class="queue-card">
+          <p class="status-label">Queue</p>
+          <ul class="queue-list" id="queue-list">
+            <li class="queue-empty">No files queued yet.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
