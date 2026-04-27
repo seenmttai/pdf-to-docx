@@ -42,6 +42,19 @@
           <p id="status-message">Waiting for a PDF file.</p>
         </div>
 
+        <div class="progress-card" id="progress-card" aria-live="polite">
+          <div class="progress-head">
+            <span class="spinner" id="spinner" aria-hidden="true"></span>
+            <div>
+              <p class="status-label">Live Progress</p>
+              <p class="progress-title" id="progress-title">Idle</p>
+            </div>
+          </div>
+          <p class="progress-detail" id="progress-detail">
+            The converter will explain each step here in plain English.
+          </p>
+        </div>
+
         <div class="queue-card">
           <p class="status-label">Queue</p>
           <ul class="queue-list" id="queue-list">
